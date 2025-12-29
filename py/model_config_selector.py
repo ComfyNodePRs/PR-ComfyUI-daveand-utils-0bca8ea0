@@ -3,6 +3,8 @@ import os
 import comfy.sd
 import folder_paths
 
+configPath = f"{os.getcwd()}/custom_nodes/ComfyUI-daveand-utils/config/model-config-selector-config.json"
+
 class ModelConfigSelector:
     CATEGORY = "utils"
     @classmethod    
@@ -30,10 +32,13 @@ class ModelConfigSelector:
         try:
             print(f"Current directory: {os.getcwd()}")
 
-            with open(f"{os.getcwd()}/custom_nodes/ComfyUI-model-config-selector/config.json", 'r') as file:
+            if not os.path.isfile(configPath):
+                emptyJson = []
+                rewrite_json(emptyJson)
+
+            with open(configPath, 'r') as file:
                 models = json.load(file)
 
-            #modelName = "model1"
             selectedModel = {
                 "model": ckpt_name,
                 "steps": steps,
@@ -82,14 +87,14 @@ class ModelConfigSelector:
         except Exception as e:
             return (f"Error: {e}",)
         
-def write_json(new_data, filename=f"{os.getcwd()}/custom_nodes/ComfyUI-model-config-selector/config.json"):
+def write_json(new_data, filename=configPath):
     with open(filename, 'r+') as file:
         file_data = json.load(file)
         file_data.append(new_data)
         file.seek(0)
         json.dump(file_data, file, indent=4)
 
-def rewrite_json(data, filename=f"{os.getcwd()}/custom_nodes/ComfyUI-model-config-selector/config.json"):
+def rewrite_json(data, filename=configPath):
     print("Updating config with manual values")
     with open(filename, 'w') as file:
         json.dump(data, file, indent=4)

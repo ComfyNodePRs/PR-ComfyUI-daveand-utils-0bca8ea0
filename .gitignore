@@ -1,5 +1,6 @@
 # Custom files
 config.json
+model-config-selector-config.json
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
