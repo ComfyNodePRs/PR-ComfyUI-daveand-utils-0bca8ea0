@@ -8,7 +8,7 @@ git clone https://github.com/daveand/ComfyUI-daveand-utils.git
 ## Nodes
 ### ModelConfigSelector
 This node saves a configuration for each checkpoint located in `models/checkpoints/` \
-You can also enable manual override and also save the current manual values with `save_manual_values` enabled. \
+You can enable manual override and also save the current manual values with `save_manual_values` enabled. \
 \
 <img height="500" alt="image" src="https://github.com/user-attachments/assets/a1ef78b4-6297-4a7f-9813-ae5bf945b6d7" />
 
