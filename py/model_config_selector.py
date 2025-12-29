@@ -26,7 +26,6 @@ class ModelConfigSelector:
     RETURN_NAMES = ("ckpt_name", "steps", "cfg", "sampler", "scheduler", "clipskip", "bypass_clipskip", "current_config", "available_configs")
     FUNCTION = "load_config"
     OUTPUT_NODE = True
-    FUNCTION = "load_config"
 
     def load_config(self, ckpt_name, manual_values, save_manual_values, steps, cfg, sampler, scheduler, clipskip, bypass_clipskip) :
         try:
