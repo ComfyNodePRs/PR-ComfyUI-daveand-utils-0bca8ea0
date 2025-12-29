@@ -25,6 +25,6 @@ You can enable manual override and also save the current manual values with `sav
 |`steps, cfg, sampler, scheduler` | INT, FLOAT, SAMPLERS, SCHEDULERS | To 'KSampler' or other sampler node. |
 |`clipskip` | INT | To 'CLIP Set Last Layer' node. |
 |`bypass_clipskip` | BOOLEAN | You can use this with an 'if/else' node if you want to be able to bypass the 'Clip Set Last Layer' node. |
-|`current_config` | STRING | The current configuration loaded in JSON format. |
+|`current_config` | STRING | The current configuration loaded in JSON format. To use with for example 'Show Any' node. |
 |`available_configs` | STRING | A list of all the checkpoints currently available in the configuration file. |
 
