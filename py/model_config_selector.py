@@ -98,7 +98,3 @@ def rewrite_json(data, filename=configPath):
     print("Updating config with manual values")
     with open(filename, 'w') as file:
         json.dump(data, file, indent=4)
-
-
-# WEB_DIRECTORY = "./web/js"
-# __all__ = ['NODE_CLASS_MAPPINGS', 'WEB_DIRECTORY']
