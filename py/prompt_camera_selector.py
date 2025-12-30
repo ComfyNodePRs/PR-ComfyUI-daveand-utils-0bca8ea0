@@ -7,13 +7,14 @@ class PromptCameraSelector:
     CATEGORY = "utils"
     @classmethod    
     def INPUT_TYPES(s):
+        config = get_config()
         return { 
             "required":  { 
-                "camera": (get_config("camera"),),
-                "focal_length": (get_config("focal_length"),),
-                "aperture": (get_config("aperture"),),
-                "shutter_speed": (get_config("shutter_speed"),), 
-                "iso": (get_config("iso"),),
+                "camera": (config["camera"],),
+                "focal_length": (config["focal_length"],),
+                "aperture": (config["aperture"],),
+                "shutter_speed": (config["shutter_speed"],), 
+                "iso": (config["iso"],),
             },
             "optional": {
                 "append_text": ("STRING", {"default": "", "multiline": True}),
@@ -26,40 +27,27 @@ class PromptCameraSelector:
 
     def camera_selector(self, camera, focal_length, aperture, shutter_speed, iso, append_text):
         try:
-
             cameraPrompt = f"Shot on a {camera}, {focal_length} lens, {aperture} aperture, {shutter_speed} sec shutter speed, ISO {iso}"
             if append_text is not "":
                 cameraPrompt += f", {append_text}"
             
-            print(cameraPrompt)
-
             return (cameraPrompt,)
 
         except Exception as e:
             return (f"Error: {e}",)
         
 
-def get_config(type):
+def get_config():
     if not os.path.isfile(configPath):
         rewrite_json(configSeed)
         print("Config file not found. Seeded a new one.")
 
+    config = {}
+
     with open(configPath, 'r') as file:
         config = json.load(file)
 
-    if type == "camera":
-        return config['camera']
-    if type == "focal_length":
-        return config['focal_length']
-    if type == "aperture":
-        return config['aperture']
-    if type == "shutter_speed":
-        return config['shutter_speed']
-    if type == "iso":
-        return config['iso']
-
-
-    return []
+    return config
 
 def rewrite_json(data, filename=configPath):
     with open(filename, 'w') as file:
